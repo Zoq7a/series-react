@@ -1,8 +1,17 @@
 import { useState } from "react";
 import SeasonList from "./SeasonList.jsx";
 
-function SeriesCard({ title, genre, startYear, creator, ended, nextYear, seasons }) {
-  const [saved, setSaved] = useState(false);
+function SeriesCard({
+  title,
+  genre,
+  startYear,
+  creator,
+  ended,
+  nextYear,
+  seasons,
+  saved,
+  onToggleSaved,
+}) {
   const [showEpisodes, setShowEpisodes] = useState(false);
   const badgeClass = ended ? "badge badge--ended" : "badge badge--running";
   const badgeText = ended ? "הסתיימה" : "משודרת";
@@ -27,7 +36,7 @@ function SeriesCard({ title, genre, startYear, creator, ended, nextYear, seasons
       )}
 
       <div className="series-card__actions">
-        <button className="btn" onClick={() => setSaved((current) => !current)}>
+        <button className="btn" onClick={onToggleSaved}>
           {saved ? "★ שמורה" : "☆ לשמור"}
         </button>
         <button className="btn" onClick={() => setShowEpisodes((current) => !current)}>
