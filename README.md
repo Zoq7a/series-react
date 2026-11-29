@@ -1,16 +1,26 @@
-# React + Vite
+# SeriesHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+קטלוג סדרות ב־React שבו אפשר לסנן ולמיין סדרות, לסמן סדרות לשמירה, לפתוח רשימות פרקים ולהצביע לכל פרק.
 
-Currently, two official plugins are available:
+## הרצה מקומית
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+פותחים בדפדפן את הכתובת שמופיעה בטרמינל.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## שאלות
 
-## Expanding the Oxlint configuration
+### 1. למה מונה ההצבעות לא התעדכן על המסך?
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+`votes` היה משתנה מקומי, והשינוי שלו עדכן את הערך שהודפס לקונסול בלי לבקש מ־React לרנדר את הרכיב מחדש. עם `useState`, הקריאה ל־`setVotes` שומרת את הערך החדש ומבקשת רינדור שבו הכפתור מציג את המספר המעודכן.
+
+### 2. איזה key בחרתי ב־SeriesList?
+
+השתמשתי ב־`show.id`, כי לכל סדרה יש מזהה ייחודי שנשאר קבוע גם אחרי סינון או מיון. אם משתמשים באינדקס, שינוי בסדר הרשימה עלול לגרום ל־React לשייך רכיב ואת המצב שלו לסדרה אחרת באותו מיקום.
+
+### 3. למה מיינתי עותק של המערך?
+
+`sort` משנה את המערך שעליו קוראים לה. מיון של `series` עצמו היה משנה את סדר הנתונים המקורי, וכיבוי המיון לא היה מחזיר אותו. מיון עותק מאפשר לחזור לסדר המקורי כשמכבים את הכפתור.
